@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Predicción de Diabetes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Predicción de Diabetes</h1>
+        <p>Ingrese los datos del paciente para estimar el riesgo de diabetes tipo 2.</p>
+
+        <form action="/predict" method="POST">
+            <div class="grid">
+                <input type="number" name="Pregnancies" placeholder="Número de embarazos" required>
+                <input type="number" step="any" name="Glucose" placeholder="Nivel de glucosa" required>
+                <input type="number" step="any" name="BloodPressure" placeholder="Presión arterial" required>
+                <input type="number" step="any" name="SkinThickness" placeholder="Grosor de piel" required>
+                <input type="number" step="any" name="Insulin" placeholder="Nivel de insulina" required>
+                <input type="number" step="any" name="BMI" placeholder="Índice de masa corporal" required>
+                <input type="number" step="any" name="DiabetesPedigreeFunction" placeholder="Pedigrí de diabetes" required>
+                <input type="number" name="Age" placeholder="Edad" required>
+            </div>
+            <button type="submit">Predecir</button>
+        </form>
+
+        {% if resultado %}
+            <div class="alert {{ color }}">
+                <p>{{ resultado }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
